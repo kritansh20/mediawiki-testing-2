@@ -3,8 +3,22 @@ import { config as baseConfig } from './wdio.conf.js';
 const base = baseConfig.capabilities[ 0 ];
 const useLocalTunnel = [ 'localhost', '127.0.0.1' ].includes( new URL( process.env.MW_SERVER ).hostname );
 
+function routeApiRequests( publicServer, apiServer ) {
+	const fetchPublic = globalThis.fetch;
+	globalThis.fetch = ( input, init ) => {
+		const url = String( input );
+		return fetchPublic( url.startsWith( publicServer ) ? apiServer + url.slice( publicServer.length ) : input, init );
+	};
+}
+
 export const config = {
 	...baseConfig,
+	before: async function ( capabilities, specs, browser ) {
+		if ( process.env.MW_API_SERVER ) {
+			routeApiRequests( process.env.MW_SERVER, process.env.MW_API_SERVER );
+		}
+		await baseConfig.before( capabilities, specs, browser );
+	},
 	user: process.env.BROWSERSTACK_USERNAME,
 	key: process.env.BROWSERSTACK_ACCESS_KEY,
 	hostname: 'hub.browserstack.com',
