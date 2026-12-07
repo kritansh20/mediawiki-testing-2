@@ -46,6 +46,10 @@ class PreferencesPage extends Page {
 		return $( `#mw-prefsection-rendering input[type="radio"][value="${ format }"]` );
 	}
 
+	get languageLookupPending() {
+		return this.languageField.$( '.cdx-lookup--pending' );
+	}
+
 	languageOption( label ) {
 		return this.languageField.$( `.cdx-menu-item=${ label }` );
 	}
@@ -84,10 +88,33 @@ class PreferencesPage extends Page {
 		const label = `${ code } · ${ name }`;
 		await this.open( 'personal' );
 		await this.languageInput.waitForDisplayed();
-		await this.languageInput.setValue( name );
-		await this.languageOption( label ).waitForDisplayed();
-		await this.languageOption( label ).click();
-		await browser.waitUntil( async () => await this.languageSelect.getValue() === code );
+		await browser.waitUntil( async () => {
+			await this.languageInput.click();
+			const typed = await this.languageInput.getValue();
+			await browser.keys( [ 'End', ...Array( typed.length ).fill( 'Backspace' ) ] );
+			await browser.waitUntil( async () => await this.languageInput.getValue() === '' );
+			await this.languageInput.addValue( name );
+			return await this.languageInput.getValue() === name;
+		}, { timeoutMsg: `could not type ${ name } into the language lookup` } );
+		await browser.waitUntil( async () => {
+			if ( await this.languageSelect.getValue() === code ) {
+				return true;
+			}
+			if ( await this.languageLookupPending.isExisting() ) {
+				return false;
+			}
+			const option = this.languageOption( label );
+			if ( !await option.isDisplayed() ) {
+				return false;
+			}
+			try {
+				await option.scrollIntoView( { block: 'nearest' } );
+				await option.click();
+			} catch ( err ) {
+				return false;
+			}
+			return await this.languageSelect.getValue() === code;
+		}, { timeout: 20000, timeoutMsg: `could not choose ${ label } in the language lookup` } );
 		await browser.keys( 'Tab' );
 		await this.languageOption( label ).waitForDisplayed( { reverse: true } );
 		await this.save();
