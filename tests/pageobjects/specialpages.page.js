@@ -38,7 +38,7 @@ class SpecialPagesPage extends Page {
 	}
 
 	async openRecentChanges( namespace ) {
-		await super.openTitle( 'Special:RecentChanges', { namespace, hidebots: 0, days: 1, limit: 500 } );
+		await super.openTitle( 'Special:RecentChanges', { namespace, hidebots: 0, days: 1, limit: 50 } );
 		await this.changesList.waitForDisplayed();
 	}
 
