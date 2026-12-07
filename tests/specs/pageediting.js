@@ -1,7 +1,8 @@
 import BlankPage from 'wdio-mediawiki/BlankPage.js';
 import LoginPage from 'wdio-mediawiki/LoginPage.js';
 import { createApiClient } from 'wdio-mediawiki/Api.js';
-import { getTestString, isTargetNotWikitext } from 'wdio-mediawiki/Util.js';
+import { getTestString } from 'wdio-mediawiki/Util.js';
+import { isTargetNotWikitext } from '../mediawiki.js';
 import EditFormPage from '../pageobjects/editform.page.js';
 import ArticleViewPage from '../pageobjects/articleview.page.js';
 import EditHistoryPage from '../pageobjects/edithistory.page.js';

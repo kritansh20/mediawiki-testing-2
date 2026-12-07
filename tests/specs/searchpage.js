@@ -1,6 +1,7 @@
 import BlankPage from 'wdio-mediawiki/BlankPage.js';
 import { createApiClient } from 'wdio-mediawiki/Api.js';
-import { getTestString, isTargetNotWikitext } from 'wdio-mediawiki/Util.js';
+import { getTestString } from 'wdio-mediawiki/Util.js';
+import { isTargetNotWikitext } from '../mediawiki.js';
 import SearchPage from '../pageobjects/search.page.js';
 
 describe( 'Search', () => {

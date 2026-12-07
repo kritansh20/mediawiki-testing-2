@@ -1,5 +1,5 @@
 import Page from 'wdio-mediawiki/Page.js';
-import { waitForModuleState } from 'wdio-mediawiki/Util.js';
+import { waitForModuleState } from '../mediawiki.js';
 
 class LinkPreviewPage extends Page {
 	get heading() {

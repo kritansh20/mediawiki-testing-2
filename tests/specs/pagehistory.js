@@ -1,7 +1,8 @@
 import BlankPage from 'wdio-mediawiki/BlankPage.js';
 import { createApiClient } from 'wdio-mediawiki/Api.js';
 import LoginPage from 'wdio-mediawiki/LoginPage.js';
-import { getTestString, isTargetNotWikitext } from 'wdio-mediawiki/Util.js';
+import { getTestString } from 'wdio-mediawiki/Util.js';
+import { isTargetNotWikitext } from '../mediawiki.js';
 import PageHistoryPage from '../pageobjects/pagehistory.page.js';
 import DiffPage from '../pageobjects/diff.page.js';
 
