@@ -1,4 +1,5 @@
 import Page from 'wdio-mediawiki/Page.js';
+import { waitForModuleState } from 'wdio-mediawiki/Util.js';
 
 class DonationBannerPage extends Page {
 	get addBannerButton() {
@@ -95,6 +96,7 @@ class DonationBannerPage extends Page {
 
 	async createBanner( bannerName, text ) {
 		await super.openTitle( 'Special:CentralNoticeBanners' );
+		await waitForModuleState( 'ext.centralNotice.adminUi.bannerManager' );
 		await this.addBannerButton.click();
 		await this.newBannerName.waitForDisplayed();
 		await this.newBannerName.setValue( bannerName );
