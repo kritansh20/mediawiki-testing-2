@@ -1,6 +1,6 @@
 # mediawiki-testing-2
 
-WebdriverIO end-to-end suite (84 tests, 12 specs) for a MediaWiki testbed: core with the Vector skin and the Popups, TextExtracts, PageImages, EventLogging and CentralNotice extensions. It runs against a local wiki, either in local Chrome or on BrowserStack Automate through BrowserStack Local.
+WebdriverIO end-to-end suite (84 tests, 12 specs) for a MediaWiki testbed: core with the Vector skin and the Popups, TextExtracts, PageImages, EventLogging and CentralNotice extensions. It runs against a local wiki, either in local Chrome or on BrowserStack Automate.
 
 Specs live in `tests/specs`, page objects (all selectors) in `tests/pageobjects`, generated upload files in `tests/fixtures`.
 
@@ -39,4 +39,4 @@ export BROWSERSTACK_USERNAME=... BROWSERSTACK_ACCESS_KEY=...
 MW_SERVER=http://localhost:8080 MW_SCRIPT_PATH=/w MEDIAWIKI_USER=Admin MEDIAWIKI_PASSWORD=... npx wdio wdio.browserstack.conf.js
 ```
 
-`wdio.browserstack.conf.js` runs Chrome latest on Windows 11, starts BrowserStack Local (identifier `mediawiki-testing-2`) so the remote browser can reach the local wiki, and reports to Test Observability under project and build `mediawiki-testing-2`. Uploads go through `browser.uploadFile`, so the file tests work on remote browsers too.
+`wdio.browserstack.conf.js` runs Chrome latest on Windows 11. When `MW_SERVER` points at `localhost` it starts BrowserStack Local (identifier `mediawiki-testing-2`) so the remote browser can reach the wiki; when it is a public URL (for example a tunnel to the wiki) it connects directly. It reports to Test Observability under project and build `mediawiki-testing-2`. Uploads go through `browser.uploadFile`, so the file tests work on remote browsers too.
