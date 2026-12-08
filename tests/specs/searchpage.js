@@ -96,6 +96,8 @@ describe( 'Search', () => {
 
 		await SearchPage.search( word );
 
-		await expect( SearchPage.resultHighlight( name ) ).toHaveText( word );
+		const resultHighlight = await SearchPage.resultHighlight( name );
+		await resultHighlight.waitForDisplayed( { timeout: 10000 } );
+		await expect( resultHighlight ).toHaveText( word );
 	} );
 } );
