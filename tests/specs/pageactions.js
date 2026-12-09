@@ -156,7 +156,10 @@ describe( 'Page actions', () => {
 
 		await expect( PageViewPage.heading ).toHaveText( name );
 		await expect( PageViewPage.displayedContent ).toHaveText( content );
-		expect( ( await pageInfo( name ) ).touched > before.touched ).toBe( true );
+		await browser.waitUntil(
+			async () => ( await pageInfo( name ) ).touched > before.touched,
+			{ timeoutMsg: 'page touched timestamp did not advance after purge' }
+		);
 	} );
 
 	it( 'should list a linking page on Special:WhatLinksHere', async () => {
