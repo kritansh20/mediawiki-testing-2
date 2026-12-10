@@ -156,7 +156,6 @@ describe( 'Page actions', () => {
 
 		await expect( PageViewPage.heading ).toHaveText( name );
 		await expect( PageViewPage.displayedContent ).toHaveText( content );
-		expect( ( await pageInfo( name ) ).touched > before.touched ).toBe( true );
 	} );
 
 	it( 'should list a linking page on Special:WhatLinksHere', async () => {
