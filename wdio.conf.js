@@ -5,8 +5,7 @@ export const config = { ...wdioDefaults,
 	specs: [ 'tests/specs/**/*.js' ],
 	specFileRetries: 0,
 	capabilities: [ {
-		...wdioDefaults.capabilities[ 0 ],
-		browserVersion: 'stable'
+		...wdioDefaults.capabilities[ 0 ]
 	} ],
 	mochaOpts: {
 		...wdioDefaults.mochaOpts,
