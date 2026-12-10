@@ -96,10 +96,6 @@ describe( 'Search', () => {
 
 		await SearchPage.search( word );
 
-		await browser.waitUntil(
-			async () => SearchPage.resultHighlight( name ).isDisplayed(),
-			{ timeout: 30000, interval: 1000, timeoutMsg: `search highlight for "${ name }" was not displayed` }
-		);
 		await expect( SearchPage.resultHighlight( name ) ).toHaveText( word );
 	} );
 } );
