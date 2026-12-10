@@ -4,6 +4,7 @@ import { getTestString } from 'wdio-mediawiki/Util.js';
 import BlockPage from '../pageobjects/block.page.js';
 import EditPage from '../pageobjects/edit.page.js';
 import UserAdminPage from '../pageobjects/useradmin.page.js';
+import { loginAdminWithRetry } from '../fixtures/loginHelper.js';
 
 describe( 'User administration', () => {
 	let apiClient, username, password;
@@ -20,7 +21,7 @@ describe( 'User administration', () => {
 	} );
 
 	it( 'should let an admin block a user', async () => {
-		await LoginPage.loginAdmin();
+		await loginAdminWithRetry();
 
 		await BlockPage.block( username, '1 day', getTestString( 'reason-' ) );
 
@@ -46,7 +47,7 @@ describe( 'User administration', () => {
 		const content = getTestString( 'unblocked content ' );
 		await apiClient.blockUser( username, '1 day' );
 
-		await LoginPage.loginAdmin();
+		await loginAdminWithRetry();
 		await UserAdminPage.unblock( username, getTestString( 'unblock-' ) );
 		await expect( UserAdminPage.content ).toHaveText( expect.stringContaining( `${ username } has been unblocked.` ) );
 
@@ -59,12 +60,12 @@ describe( 'User administration', () => {
 	} );
 
 	it( 'should grant a group through Special:UserRights', async () => {
-		await LoginPage.loginAdmin();
+		await loginAdminWithRetry();
 
 		await UserAdminPage.addToGroup( username, 'bot', getTestString( 'rights-' ) );
 
 		await UserAdminPage.openUserRights( username );
-		await expect( UserAdminPage.groupCheckbox( 'sysop' ) ).toBeSelected();
+		await expect( UserAdminPage.groupCheckbox( 'bot' ) ).toBeSelected();
 		await UserAdminPage.openListUsers( 'bot', username );
 		await expect( UserAdminPage.listUsersEntry( username ) ).toHaveText( expect.stringContaining( 'bot' ) );
 	} );

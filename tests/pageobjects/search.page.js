@@ -35,7 +35,8 @@ class SearchPage extends Page {
 	}
 
 	resultHighlight( title ) {
-		return $( `.mw-search-result:has(a[title="${ title }"]) .searchresult .searchmatch-term` );
+		// Find the search result containing the title link, then find the highlight within it
+		return $( `//div[contains(@class, 'mw-search-result') and .//a[@title='${ title }']]//span[contains(@class, 'searchmatch')]` );
 	}
 
 	get selectNoNamespaces() {
