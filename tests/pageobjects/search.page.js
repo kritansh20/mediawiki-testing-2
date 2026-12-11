@@ -36,7 +36,8 @@ class SearchPage extends Page {
 
 	resultHighlight( title ) {
 		// Find the search result containing the title link, then find the highlight within it
-		return $( `//div[contains(@class, 'mw-search-result') and .//a[@title='${ title }']]//span[contains(@class, 'searchmatch')]` );
+		// Use XPath to handle special characters in the title attribute
+		return $( `//div[contains(@class, 'mw-search-result')]//a[contains(@title, '${ title.split( "'" ).join( "\\'" ) }')]/../../..//span[contains(@class, 'searchmatch')]` );
 	}
 
 	get selectNoNamespaces() {
