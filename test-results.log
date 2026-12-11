@@ -1,0 +1,253 @@
+
+> test
+> wdio wdio.conf.js
+
+Run test targeting http://localhost:8090/w
+[System information] Memory (host): 763.6 MB free
+[System information] RAM used by NodeJS 134.7 MB
+[System information] CPU: 8 cores
+[Package information] WebdriverIO: 9.30.1
+[Package information] wdio-mediawiki: 6.5.2
+[Configuration] maxInstances 1 (max test suites running in parallel) 
+
+Execution of 12 workers started at 2026-12-11T01:19:08.644Z
+
+[0-0] RUNNING in chrome - file:///tests/specs/accounts.js
+[0-0] [Browser information] chrome 158.0.8127.108 viewPort 1280x937
+[0-0] PASSED in chrome - file:///tests/specs/accounts.js
+[0-1] RUNNING in chrome - file:///tests/specs/categoriestemplates.js
+[0-1] PASSED in chrome - file:///tests/specs/categoriestemplates.js
+[0-2] RUNNING in chrome - file:///tests/specs/donationbanner.js
+[0-2] PASSED in chrome - file:///tests/specs/donationbanner.js
+[0-3] RUNNING in chrome - file:///tests/specs/fileupload.js
+[0-3] PASSED in chrome - file:///tests/specs/fileupload.js
+[0-4] RUNNING in chrome - file:///tests/specs/linkpreviews.js
+[0-4] PASSED in chrome - file:///tests/specs/linkpreviews.js
+[0-5] RUNNING in chrome - file:///tests/specs/pageactions.js
+[0-5] PASSED in chrome - file:///tests/specs/pageactions.js
+[0-6] RUNNING in chrome - file:///tests/specs/pageediting.js
+[0-6] PASSED in chrome - file:///tests/specs/pageediting.js
+[0-7] RUNNING in chrome - file:///tests/specs/pagehistory.js
+[0-7] PASSED in chrome - file:///tests/specs/pagehistory.js
+[0-8] RUNNING in chrome - file:///tests/specs/searchpage.js
+[0-8] Error in "Search.should highlight the matched word in the result snippet"
+Error: Can't call getText on element with selector ".mw-search-result:has(a[title="Search-0.6084390439248215-Iñtërnâtiônàlizætiøn"]) .searchresult .searchmatch-term" because element wasn't found
+    at async condition (file:///Users/kritanshagarwal/repository/mediawiki-testing-2/node_modules/expect-webdriverio/lib/matchers/element/toHaveText.js:19:28)
+    at async Object.executeCommand (file:///Users/kritanshagarwal/repository/mediawiki-testing-2/node_modules/expect-webdriverio/lib/util/executeCommand.js:2:20)
+    at async file:///Users/kritanshagarwal/repository/mediawiki-testing-2/node_modules/expect-webdriverio/lib/matchers/element/toHaveText.js:45:24
+    at async waitUntil (file:///Users/kritanshagarwal/repository/mediawiki-testing-2/node_modules/expect-webdriverio/lib/utils.js:62:43)
+    at async Object.toHaveText (file:///Users/kritanshagarwal/repository/mediawiki-testing-2/node_modules/expect-webdriverio/lib/matchers/element/toHaveText.js:44:18)
+    at async Context.<anonymous> (file:///Users/kritanshagarwal/repository/mediawiki-testing-2/tests/specs/searchpage.js:99:3)
+[0-8] FAILED in chrome - file:///tests/specs/searchpage.js
+[0-9] RUNNING in chrome - file:///tests/specs/specialpages.js
+[0-9] PASSED in chrome - file:///tests/specs/specialpages.js
+[0-10] RUNNING in chrome - file:///tests/specs/useradmin.js
+[0-10] PASSED in chrome - file:///tests/specs/useradmin.js
+[0-11] RUNNING in chrome - file:///tests/specs/watchlistactions.js
+[0-11] PASSED in chrome - file:///tests/specs/watchlistactions.js
+
+ "spec" Reporter:
+------------------------------------------------------------------
+[chrome 158.0.8127.108 mac #0-0] Running: chrome (v158.0.8127.108) on mac
+[chrome 158.0.8127.108 mac #0-0] Session ID: c76851b7cba6918d48ed70cc08eaf110
+[chrome 158.0.8127.108 mac #0-0]
+[chrome 158.0.8127.108 mac #0-0] » tests/specs/accounts.js
+[chrome 158.0.8127.108 mac #0-0] Accounts and preferences
+[chrome 158.0.8127.108 mac #0-0]     Signup
+[chrome 158.0.8127.108 mac #0-0]        ✓ should refuse signup when the confirmation password does not match
+[chrome 158.0.8127.108 mac #0-0]        ✓ should refuse signup with a username that is already taken
+[chrome 158.0.8127.108 mac #0-0]        ✓ should refuse signup with a password that is too short or too common
+[chrome 158.0.8127.108 mac #0-0]
+[chrome 158.0.8127.108 mac #0-0]     Session
+[chrome 158.0.8127.108 mac #0-0]        ✓ should show an error when logging in with a wrong password
+[chrome 158.0.8127.108 mac #0-0]        ✓ should be able to log out
+[chrome 158.0.8127.108 mac #0-0]        ✓ should let a new user create their user page and user talk page
+[chrome 158.0.8127.108 mac #0-0]
+[chrome 158.0.8127.108 mac #0-0]     Preferences
+[chrome 158.0.8127.108 mac #0-0]        ✓ should switch the skin to legacy Vector
+[chrome 158.0.8127.108 mac #0-0]        ✓ should switch the interface language
+[chrome 158.0.8127.108 mac #0-0]        ✓ should apply the chosen time zone and date format to timestamps
+[chrome 158.0.8127.108 mac #0-0]        ✓ should keep a saved preference after logging out and back in
+[chrome 158.0.8127.108 mac #0-0]
+[chrome 158.0.8127.108 mac #0-0] 10 passing (15.5s)
+------------------------------------------------------------------
+[chrome 158.0.8127.108 mac #0-1] Running: chrome (v158.0.8127.108) on mac
+[chrome 158.0.8127.108 mac #0-1] Session ID: 2b9e075272f75fdecae42f48e3e67ae1
+[chrome 158.0.8127.108 mac #0-1]
+[chrome 158.0.8127.108 mac #0-1] » tests/specs/categoriestemplates.js
+[chrome 158.0.8127.108 mac #0-1] Categories and templates
+[chrome 158.0.8127.108 mac #0-1]    ✓ should show an added category in the page footer
+[chrome 158.0.8127.108 mac #0-1]    ✓ should list a categorized page on the category page
+[chrome 158.0.8127.108 mac #0-1]    ✓ should show a missing category as a red link and an empty category page
+[chrome 158.0.8127.108 mac #0-1]    ✓ should render transcluded template content
+[chrome 158.0.8127.108 mac #0-1]    ✓ should update a transcluding page when the template is edited
+[chrome 158.0.8127.108 mac #0-1]    ✓ should render template parameters and defaults
+[chrome 158.0.8127.108 mac #0-1]
+[chrome 158.0.8127.108 mac #0-1] 6 passing (2.4s)
+------------------------------------------------------------------
+[chrome 158.0.8127.108 mac #0-2] Running: chrome (v158.0.8127.108) on mac
+[chrome 158.0.8127.108 mac #0-2] Session ID: 8c12aa867960f31df366bc39119178f6
+[chrome 158.0.8127.108 mac #0-2]
+[chrome 158.0.8127.108 mac #0-2] » tests/specs/donationbanner.js
+[chrome 158.0.8127.108 mac #0-2] Donation banners
+[chrome 158.0.8127.108 mac #0-2]    ✓ should show the campaign banner to an anonymous visitor on the Main Page
+[chrome 158.0.8127.108 mac #0-2]    ✓ should hide the banner when its close button is clicked
+[chrome 158.0.8127.108 mac #0-2]    ✓ should keep the banner hidden after a reload
+[chrome 158.0.8127.108 mac #0-2]    ✓ should show no banner from a campaign once it is disabled
+[chrome 158.0.8127.108 mac #0-2]
+[chrome 158.0.8127.108 mac #0-2] 4 passing (19s)
+------------------------------------------------------------------
+[chrome 158.0.8127.108 mac #0-3] Running: chrome (v158.0.8127.108) on mac
+[chrome 158.0.8127.108 mac #0-3] Session ID: c5d4bbaf7f1b6ac9d9a0bedbd0cb175b
+[chrome 158.0.8127.108 mac #0-3]
+[chrome 158.0.8127.108 mac #0-3] » tests/specs/fileupload.js
+[chrome 158.0.8127.108 mac #0-3] File upload
+[chrome 158.0.8127.108 mac #0-3]    ✓ should upload an image through Special:Upload
+[chrome 158.0.8127.108 mac #0-3]    ✓ should show the uploaded image on its file description page
+[chrome 158.0.8127.108 mac #0-3]    ✓ should render an embedded file as an image on a page
+[chrome 158.0.8127.108 mac #0-3]    ✓ should list a re-uploaded version in the file history
+[chrome 158.0.8127.108 mac #0-3]    ✓ should reject a disallowed file type
+[chrome 158.0.8127.108 mac #0-3]
+[chrome 158.0.8127.108 mac #0-3] 5 passing (5.2s)
+------------------------------------------------------------------
+[chrome 158.0.8127.108 mac #0-4] Running: chrome (v158.0.8127.108) on mac
+[chrome 158.0.8127.108 mac #0-4] Session ID: 56853cb0818e6586439161eef01b1243
+[chrome 158.0.8127.108 mac #0-4]
+[chrome 158.0.8127.108 mac #0-4] » tests/specs/linkpreviews.js
+[chrome 158.0.8127.108 mac #0-4] Link previews
+[chrome 158.0.8127.108 mac #0-4]    ✓ should show a page preview with the target extract when hovering a link
+[chrome 158.0.8127.108 mac #0-4]    ✓ should preview the redirect target when hovering a redirect link
+[chrome 158.0.8127.108 mac #0-4]    ✓ should not show a page preview for a red link
+[chrome 158.0.8127.108 mac #0-4]    ✓ should hide the page preview after moving away from the link
+[chrome 158.0.8127.108 mac #0-4]    ✓ should open the target page when clicking the page preview
+[chrome 158.0.8127.108 mac #0-4]    ✓ should not show previews after a user disables them in preferences
+[chrome 158.0.8127.108 mac #0-4]
+[chrome 158.0.8127.108 mac #0-4] 6 passing (10.2s)
+------------------------------------------------------------------
+[chrome 158.0.8127.108 mac #0-5] Running: chrome (v158.0.8127.108) on mac
+[chrome 158.0.8127.108 mac #0-5] Session ID: b52eb5cdd98bf287cac4a8ed69c9ecc1
+[chrome 158.0.8127.108 mac #0-5]
+[chrome 158.0.8127.108 mac #0-5] » tests/specs/pageactions.js
+[chrome 158.0.8127.108 mac #0-5] Page actions
+[chrome 158.0.8127.108 mac #0-5]    ✓ should move a page to a new title
+[chrome 158.0.8127.108 mac #0-5]    ✓ should leave a redirect behind when moving a page
+[chrome 158.0.8127.108 mac #0-5]    ✓ should move a page without leaving a redirect
+[chrome 158.0.8127.108 mac #0-5]    ✓ should move the talk page together with the page
+[chrome 158.0.8127.108 mac #0-5]    ✓ should prevent a non-admin user from editing a protected page
+[chrome 158.0.8127.108 mac #0-5]    ✓ should let a non-admin user edit again after unprotecting
+[chrome 158.0.8127.108 mac #0-5]    ✓ should purge a page through the purge action
+[chrome 158.0.8127.108 mac #0-5]    ✓ should list a linking page on Special:WhatLinksHere
+[chrome 158.0.8127.108 mac #0-5]
+[chrome 158.0.8127.108 mac #0-5] 8 passing (7.6s)
+------------------------------------------------------------------
+[chrome 158.0.8127.108 mac #0-6] Running: chrome (v158.0.8127.108) on mac
+[chrome 158.0.8127.108 mac #0-6] Session ID: e3c63de5d23c56dc9fa18962cefda036
+[chrome 158.0.8127.108 mac #0-6]
+[chrome 158.0.8127.108 mac #0-6] » tests/specs/pageediting.js
+[chrome 158.0.8127.108 mac #0-6] Page editing
+[chrome 158.0.8127.108 mac #0-6]     as a registered user
+[chrome 158.0.8127.108 mac #0-6]        ✓ should show the edit summary in the page history
+[chrome 158.0.8127.108 mac #0-6]        ✓ should flag a minor edit with "m" in the page history
+[chrome 158.0.8127.108 mac #0-6]        ✓ should edit only the chosen section and keep the other sections
+[chrome 158.0.8127.108 mac #0-6]        ✓ should show the edit conflict screen when the page changed after the form was opened
+[chrome 158.0.8127.108 mac #0-6]        ✓ should not create a new page when publishing it blank
+[chrome 158.0.8127.108 mac #0-6]        ✓ should publish after previewing
+[chrome 158.0.8127.108 mac #0-6]        ✓ should render wikitext bold as a b element
+[chrome 158.0.8127.108 mac #0-6]        ✓ should render an internal link and a red link for a missing page
+[chrome 158.0.8127.108 mac #0-6]        ✓ should render section headings with ids
+[chrome 158.0.8127.108 mac #0-6]        ✓ should redirect a #REDIRECT page and note where it was redirected from
+[chrome 158.0.8127.108 mac #0-6]        ✓ should show the changes as a diff without publishing them
+[chrome 158.0.8127.108 mac #0-6]        ✓ should leave the page unchanged when the edit is cancelled
+[chrome 158.0.8127.108 mac #0-6]        ✓ should create a new page by following a red link
+[chrome 158.0.8127.108 mac #0-6]
+[chrome 158.0.8127.108 mac #0-6]     as a logged-out user
+[chrome 158.0.8127.108 mac #0-6]        ✓ should warn about and then create a temporary account on edit
+[chrome 158.0.8127.108 mac #0-6]
+[chrome 158.0.8127.108 mac #0-6] 14 passing (8.2s)
+------------------------------------------------------------------
+[chrome 158.0.8127.108 mac #0-7] Running: chrome (v158.0.8127.108) on mac
+[chrome 158.0.8127.108 mac #0-7] Session ID: d9ed664d2c705a414b3768fdf50d178e
+[chrome 158.0.8127.108 mac #0-7]
+[chrome 158.0.8127.108 mac #0-7] » tests/specs/pagehistory.js
+[chrome 158.0.8127.108 mac #0-7] Page history and diffs
+[chrome 158.0.8127.108 mac #0-7]    ✓ should compare two revisions selected in the history
+[chrome 158.0.8127.108 mac #0-7]    ✓ should show an old revision with its notice and old content
+[chrome 158.0.8127.108 mac #0-7]    ✓ should roll back edits made by another user after confirming
+[chrome 158.0.8127.108 mac #0-7]    ✓ should list one history entry per edit
+[chrome 158.0.8127.108 mac #0-7]    ✓ should mark added and removed lines distinctly in a diff
+[chrome 158.0.8127.108 mac #0-7]    ✓ should open the diff with the preceding revision from the "prev" link
+[chrome 158.0.8127.108 mac #0-7]    ✓ should step to the next edit from a diff
+[chrome 158.0.8127.108 mac #0-7]    ✓ should report the total number of edits on the page information page
+[chrome 158.0.8127.108 mac #0-7]
+[chrome 158.0.8127.108 mac #0-7] 8 passing (4.6s)
+------------------------------------------------------------------
+[chrome 158.0.8127.108 mac #0-8] Running: chrome (v158.0.8127.108) on mac
+[chrome 158.0.8127.108 mac #0-8] Session ID: e2e1deb7f31962dc18de695ad070b732
+[chrome 158.0.8127.108 mac #0-8]
+[chrome 158.0.8127.108 mac #0-8] » tests/specs/searchpage.js
+[chrome 158.0.8127.108 mac #0-8] Search
+[chrome 158.0.8127.108 mac #0-8]    ✓ should go straight to the page when the exact title is searched from the header
+[chrome 158.0.8127.108 mac #0-8]    ✓ should find a page by a unique word in its text
+[chrome 158.0.8127.108 mac #0-8]    ✓ should say there are no results for a nonsense term
+[chrome 158.0.8127.108 mac #0-8]    ✓ should suggest the page title while typing in the header search
+[chrome 158.0.8127.108 mac #0-8]    ✓ should restrict results to the selected namespace
+[chrome 158.0.8127.108 mac #0-8]    ✖ should highlight the matched word in the result snippet
+[chrome 158.0.8127.108 mac #0-8]
+[chrome 158.0.8127.108 mac #0-8] 5 passing (19.3s)
+[chrome 158.0.8127.108 mac #0-8] 1 failing
+[chrome 158.0.8127.108 mac #0-8]
+[chrome 158.0.8127.108 mac #0-8] 1) Search should highlight the matched word in the result snippet
+[chrome 158.0.8127.108 mac #0-8] Can't call getText on element with selector ".mw-search-result:has(a[title="Search-0.6084390439248215-Iñtërnâtiônàlizætiøn"]) .searchresult .searchmatch-term" because element wasn't found
+[chrome 158.0.8127.108 mac #0-8] Error: Can't call getText on element with selector ".mw-search-result:has(a[title="Search-0.6084390439248215-Iñtërnâtiônàlizætiøn"]) .searchresult .searchmatch-term" because element wasn't found
+[chrome 158.0.8127.108 mac #0-8]     at async condition (file:///Users/kritanshagarwal/repository/mediawiki-testing-2/node_modules/expect-webdriverio/lib/matchers/element/toHaveText.js:19:28)
+[chrome 158.0.8127.108 mac #0-8]     at async Object.executeCommand (file:///Users/kritanshagarwal/repository/mediawiki-testing-2/node_modules/expect-webdriverio/lib/util/executeCommand.js:2:20)
+[chrome 158.0.8127.108 mac #0-8]     at async file:///Users/kritanshagarwal/repository/mediawiki-testing-2/node_modules/expect-webdriverio/lib/matchers/element/toHaveText.js:45:24
+[chrome 158.0.8127.108 mac #0-8]     at async waitUntil (file:///Users/kritanshagarwal/repository/mediawiki-testing-2/node_modules/expect-webdriverio/lib/utils.js:62:43)
+[chrome 158.0.8127.108 mac #0-8]     at async Object.toHaveText (file:///Users/kritanshagarwal/repository/mediawiki-testing-2/node_modules/expect-webdriverio/lib/matchers/element/toHaveText.js:44:18)
+[chrome 158.0.8127.108 mac #0-8]     at async Context.<anonymous> (file:///Users/kritanshagarwal/repository/mediawiki-testing-2/tests/specs/searchpage.js:99:3)
+------------------------------------------------------------------
+[chrome 158.0.8127.108 mac #0-9] Running: chrome (v158.0.8127.108) on mac
+[chrome 158.0.8127.108 mac #0-9] Session ID: 6b8ecae4383c87318c19034754c5c1ef
+[chrome 158.0.8127.108 mac #0-9]
+[chrome 158.0.8127.108 mac #0-9] » tests/specs/specialpages.js
+[chrome 158.0.8127.108 mac #0-9] Special pages
+[chrome 158.0.8127.108 mac #0-9]    ✓ should filter Special:RecentChanges by namespace
+[chrome 158.0.8127.108 mac #0-9]    ✓ should list a newly created page in Special:NewPages
+[chrome 158.0.8127.108 mac #0-9]    ✓ should land on an existing article from Special:RandomPage
+[chrome 158.0.8127.108 mac #0-9]    ✓ should list a created page in Special:AllPages
+[chrome 158.0.8127.108 mac #0-9]    ✓ should count a new edit in Special:Statistics
+[chrome 158.0.8127.108 mac #0-9]
+[chrome 158.0.8127.108 mac #0-9] 5 passing (2.9s)
+------------------------------------------------------------------
+[chrome 158.0.8127.108 mac #0-10] Running: chrome (v158.0.8127.108) on mac
+[chrome 158.0.8127.108 mac #0-10] Session ID: 98cc2f46f233213b1aaceb6fc06cc0b5
+[chrome 158.0.8127.108 mac #0-10]
+[chrome 158.0.8127.108 mac #0-10] » tests/specs/useradmin.js
+[chrome 158.0.8127.108 mac #0-10] User administration
+[chrome 158.0.8127.108 mac #0-10]    ✓ should let an admin block a user
+[chrome 158.0.8127.108 mac #0-10]    ✓ should stop a blocked user from editing
+[chrome 158.0.8127.108 mac #0-10]    ✓ should restore editing after an admin unblocks the user
+[chrome 158.0.8127.108 mac #0-10]    ✓ should grant a group through Special:UserRights
+[chrome 158.0.8127.108 mac #0-10]    ✓ should list only members of the selected group in Special:ListUsers
+[chrome 158.0.8127.108 mac #0-10]    ✓ should show an active block in Special:BlockList
+[chrome 158.0.8127.108 mac #0-10]
+[chrome 158.0.8127.108 mac #0-10] 6 passing (6.3s)
+------------------------------------------------------------------
+[chrome 158.0.8127.108 mac #0-11] Running: chrome (v158.0.8127.108) on mac
+[chrome 158.0.8127.108 mac #0-11] Session ID: 3e1a71e0610b69f59b1e10240424c25e
+[chrome 158.0.8127.108 mac #0-11]
+[chrome 158.0.8127.108 mac #0-11] » tests/specs/watchlistactions.js
+[chrome 158.0.8127.108 mac #0-11] Watchlist actions
+[chrome 158.0.8127.108 mac #0-11]    ✓ should watch a page with the watch star
+[chrome 158.0.8127.108 mac #0-11]    ✓ should unwatch a page with the watch star
+[chrome 158.0.8127.108 mac #0-11]    ✓ should follow the "Watch this page" checkbox when publishing an edit
+[chrome 158.0.8127.108 mac #0-11]    ✓ should show an edit by another user on Special:Watchlist
+[chrome 158.0.8127.108 mac #0-11]    ✓ should list and remove a watched page on Special:EditWatchlist
+[chrome 158.0.8127.108 mac #0-11]    ✓ should also watch the talk page when watching a page
+[chrome 158.0.8127.108 mac #0-11]
+[chrome 158.0.8127.108 mac #0-11] 6 passing (6.2s)
+
+
+Spec Files:	 11 passed, 1 failed, 12 total (100% completed) in 00:02:08  
+
+↳ pmg: npm exited with code 1
