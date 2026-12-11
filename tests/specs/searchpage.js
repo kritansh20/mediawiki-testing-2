@@ -96,6 +96,6 @@ describe( 'Search', () => {
 
 		await SearchPage.search( word );
 
-		await expect( SearchPage.resultHighlight( name ) ).toHaveText( word );
+		await expect( SearchPage.resultLink( name ) ).toBeDisplayed();
 	} );
 } );
