@@ -48,8 +48,8 @@ export const config = {
 		browserName: 'chrome',
 		'wdio:enforceWebDriverClassic': true,
 		'bstack:options': {
-			os: 'Windows',
-			osVersion: '11',
+			os: 'OS X',
+			osVersion: 'Sequoia',
 			browserVersion: 'latest',
 			projectName: 'mediawiki-testing-2',
 			buildName: 'mediawiki-testing-2',
