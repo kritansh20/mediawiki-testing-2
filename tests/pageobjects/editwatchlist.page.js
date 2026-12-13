@@ -14,7 +14,7 @@ class EditWatchlistPage extends Page {
 	}
 
 	title( name ) {
-		return this.form.$( `=${ name }` );
+		return this.form.$( `a[title="${ name }"]` );
 	}
 
 	checkbox( name ) {
