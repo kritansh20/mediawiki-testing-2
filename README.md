@@ -7,7 +7,7 @@ Specs live in `tests/specs`, page objects (all selectors) in `tests/pageobjects`
 ## Requirements
 
 - Node.js 20+
-- A running wiki, by default the Render one at `https://mediawiki-testing-2.onrender.com/w` (a clean MediaWiki) with an admin account
+- A running wiki, by default the Render one at `https://mediawiki-testing-2.onrender.com/` (open its root or `/wiki/Main_Page`; a bare `/w` redirects to the container's internal port and never loads) with an admin account
 - Chrome, for local runs
 
 ## Environment
