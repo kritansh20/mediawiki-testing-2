@@ -1,7 +1,6 @@
 import { config as baseConfig } from './wdio.conf.js';
 
 const base = baseConfig.capabilities[ 0 ];
-const useLocalTunnel = [ 'localhost', '127.0.0.1' ].includes( new URL( process.env.MW_SERVER ).hostname );
 
 function routeApiRequests( publicServer, apiServer ) {
 	const fetchPublic = globalThis.fetch;
@@ -24,12 +23,7 @@ export const config = {
 	hostname: 'hub.browserstack.com',
 	services: [
 		[ 'browserstack', {
-			browserstackLocal: useLocalTunnel,
-			...( useLocalTunnel && {
-				opts: {
-					localIdentifier: 'mediawiki-testing-2'
-				}
-			} ),
+			browserstackLocal: false,
 			testObservability: true,
 			testObservabilityOptions: {
 				projectName: 'mediawiki-testing-2',
@@ -38,7 +32,7 @@ export const config = {
 		} ]
 	],
 	maxInstances: 1,
-	// Every command crosses the Local tunnel to a remote browser, so a test takes longer than locally, and the hub at
+	// Every command goes to a remote browser, so a test takes longer than locally, and the hub at
 	// times times out opening or closing a session: more time per test and request, and one more try for a spec.
 	mochaOpts: { ...baseConfig.mochaOpts, timeout: 180000 },
 	connectionRetryTimeout: 300000,
@@ -59,8 +53,7 @@ export const config = {
 			browserVersion: 'latest',
 			projectName: 'mediawiki-testing-2',
 			buildName: 'mediawiki-testing-2',
-			local: useLocalTunnel,
-			...( useLocalTunnel && { localIdentifier: 'mediawiki-testing-2' } )
+			local: false
 		}
 	} ]
 };
