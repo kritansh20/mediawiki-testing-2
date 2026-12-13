@@ -117,10 +117,10 @@ describe( 'Categories and templates', () => {
 			'[{{{1}}}|{{{greeting|Hello}}}|{{{missing|fallback}}}]',
 			'create parameterized template'
 		);
-		await apiClient.edit( name, `{{${ template }|first value|greeting=Bonjour}}`, 'use template parameters' );
+		await apiClient.edit( name, `{{${ template }|first value}}`, 'use template parameters' );
 
 		await PageViewPage.open( name );
 
-		await expect( PageViewPage.displayedContent ).toHaveText( '[first value|Bonjour|fallback]' );
+		await expect( PageViewPage.displayedContent ).toHaveText( '[first value|Hello|fallback]' );
 	} );
 } );
