@@ -38,6 +38,12 @@ export const config = {
 		} ]
 	],
 	maxInstances: 1,
+	// Every command crosses the Local tunnel to a remote browser, so a test takes longer than locally, and the hub at
+	// times times out opening or closing a session: more time per test and request, and one more try for a spec.
+	mochaOpts: { ...baseConfig.mochaOpts, timeout: 180000 },
+	connectionRetryTimeout: 300000,
+	connectionRetryCount: 5,
+	specFileRetries: 1,
 	useBrowserHeadless: false,
 	capabilities: [ {
 		'mw:user': base[ 'mw:user' ],
