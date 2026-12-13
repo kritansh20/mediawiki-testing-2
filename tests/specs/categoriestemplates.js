@@ -112,15 +112,16 @@ describe( 'Categories and templates', () => {
 
 	it( 'should render template parameters and defaults', async () => {
 		const template = getTestString( 'CatTplTemplate-' );
+		const greeting = getTestString( 'greeting-' );
 		await apiClient.edit(
 			`Template:${ template }`,
-			'[{{{1}}}|{{{greeting|Hello}}}|{{{missing|fallback}}}]',
+			`[{{{1}}}|{{{greeting|${ greeting }}}}|{{{missing|fallback}}}]`,
 			'create parameterized template'
 		);
 		await apiClient.edit( name, `{{${ template }|first value}}`, 'use template parameters' );
 
 		await PageViewPage.open( name );
 
-		await expect( PageViewPage.displayedContent ).toHaveText( '[first value|Hello|fallback]' );
+		await expect( PageViewPage.displayedContent ).toHaveText( `[first value|${ greeting }|fallback]` );
 	} );
 } );

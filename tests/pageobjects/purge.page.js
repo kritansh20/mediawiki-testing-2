@@ -16,7 +16,7 @@ class PurgePage extends Page {
 	async purge( title ) {
 		await this.open( title );
 		await this.submit.click();
-		await browser.waitUntil(
+		return browser.waitUntil(
 			async () => !/[?&]action=purge(?:&|$)/.test( await browser.getUrl() )
 		);
 	}
