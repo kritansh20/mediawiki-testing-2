@@ -7,14 +7,14 @@ Specs live in `tests/specs`, page objects (all selectors) in `tests/pageobjects`
 ## Requirements
 
 - Node.js 20+
-- A running wiki, by default `http://localhost:8080/w` (a clean MediaWiki) with an admin account
+- A running wiki, by default `http://127.0.0.1:8090/w` (a clean MediaWiki) with an admin account
 - Chrome, for local runs
 
 ## Environment
 
 | Variable | Example | Purpose |
 | --- | --- | --- |
-| `MW_SERVER` | `http://localhost:8080` | Wiki origin |
+| `MW_SERVER` | `http://127.0.0.1:8090` | Wiki origin |
 | `MW_SCRIPT_PATH` | `/w` | Script path of the wiki |
 | `MEDIAWIKI_USER` | `Admin` | Admin user the tests log in as |
 | `MEDIAWIKI_PASSWORD` | | Password of that user |
@@ -27,7 +27,7 @@ Specs live in `tests/specs`, page objects (all selectors) in `tests/pageobjects`
 
 ```sh
 npm install
-MW_SERVER=http://localhost:8080 MW_SCRIPT_PATH=/w MEDIAWIKI_USER=Admin MEDIAWIKI_PASSWORD=... npx wdio wdio.conf.js
+MW_SERVER=http://127.0.0.1:8090 MW_SCRIPT_PATH=/w MEDIAWIKI_USER=Admin MEDIAWIKI_PASSWORD=... npx wdio wdio.conf.js
 ```
 
 One spec: `npx wdio wdio.conf.js --spec tests/specs/pageediting.js`.
@@ -36,7 +36,7 @@ One spec: `npx wdio wdio.conf.js --spec tests/specs/pageediting.js`.
 
 ```sh
 export BROWSERSTACK_USERNAME=... BROWSERSTACK_ACCESS_KEY=...
-MW_SERVER=http://localhost:8080 MW_SCRIPT_PATH=/w MEDIAWIKI_USER=Admin MEDIAWIKI_PASSWORD=... npx wdio wdio.browserstack.conf.js
+MW_SERVER=http://127.0.0.1:8090 MW_SCRIPT_PATH=/w MEDIAWIKI_USER=Admin MEDIAWIKI_PASSWORD=... npx wdio wdio.browserstack.conf.js
 ```
 
-`wdio.browserstack.conf.js` runs Chrome latest on Windows 11. When `MW_SERVER` points at `localhost` it starts BrowserStack Local (identifier `mediawiki-testing-2`) so the remote browser can reach the wiki; when it is a public URL (for example a tunnel to the wiki) it connects directly. Set `MW_API_SERVER` (for example `http://localhost:8080`) to send the suite's own API setup calls straight to the wiki instead of through that public URL. It reports to Test Observability under project and build `mediawiki-testing-2`. Uploads go through `browser.uploadFile`, so the file tests work on remote browsers too.
+`wdio.browserstack.conf.js` runs Chrome latest on Windows 11. When `MW_SERVER` points at `localhost` or `127.0.0.1` it starts BrowserStack Local (identifier `mediawiki-testing-2`) so the remote browser can reach the wiki; when it is a public URL (for example a tunnel to the wiki) it connects directly. Set `MW_API_SERVER` (for example `http://127.0.0.1:8090`) to send the suite's own API setup calls straight to the wiki instead of through that public URL. It reports to Test Observability under project and build `mediawiki-testing-2`. Uploads go through `browser.uploadFile`, so the file tests work on remote browsers too.
