@@ -30,7 +30,7 @@ class UserAdminPage extends Page {
 	}
 
 	groupCheckbox( group ) {
-		return $( `#wpGroup-${ group } input` );
+		return $( `#wpGroup-${ group } input[type="checkbox"]` );
 	}
 
 	listUsersEntry( username ) {
